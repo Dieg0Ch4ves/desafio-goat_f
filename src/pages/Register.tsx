@@ -2,7 +2,6 @@ import { ArrowBack, Person, PersonAdd } from "@mui/icons-material";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import {
-  Alert,
   Button,
   Divider,
   FormControl,
@@ -11,22 +10,22 @@ import {
   InputAdornment,
   OutlinedInput,
   Paper,
-  Snackbar,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
+import type { AxiosError } from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import type { AxiosError } from "axios";
+import { useFeedback } from "../hooks/useFeedback";
 
 interface RegisterFormData {
   name: string;
   email: string;
   password: string;
   confirmPassword: string;
-  role: number;
+  role: string;
 }
 
 interface RegisterErrors {
@@ -35,12 +34,6 @@ interface RegisterErrors {
   password?: string;
   confirmPassword?: string;
   role?: string;
-}
-
-interface SnackbarState {
-  open: boolean;
-  message: string;
-  type: "success" | "error";
 }
 
 interface ErrorResponse {
@@ -53,21 +46,20 @@ const Register = () => {
     email: "",
     password: "",
     confirmPassword: "",
-    role: 1,
+    role: "ADMIN",
   });
   const [errors, setErrors] = useState<RegisterErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [snackbar, setSnackbar] = useState<SnackbarState>({
-    open: false,
-    message: "",
-    type: "success",
-  });
 
   const { register } = useAuth();
+
+  const { showToast } = useFeedback();
+
   const navigate = useNavigate();
 
   const handleClickShowPassword = () => setShowPassword((prev) => !prev);
+
   const handleClickShowConfirmPassword = () =>
     setShowConfirmPassword((prev) => !prev);
 
@@ -96,16 +88,16 @@ const Register = () => {
     if (validate()) {
       try {
         await register(formData);
-        setSnackbar({
-          open: true,
+        showToast({
+          title: "Sucesso!",
           message: "Cadastro realizado com sucesso!",
           type: "success",
         });
         navigate("/login");
       } catch (error) {
         const axiosError = error as AxiosError<ErrorResponse>;
-        setSnackbar({
-          open: true,
+        showToast({
+          title: "Erro!",
           message: axiosError.message || "Erro ao cadastrar.",
           type: "error",
         });
@@ -113,14 +105,12 @@ const Register = () => {
     }
   };
 
-  const handleCloseSnackbar = () => setSnackbar({ ...snackbar, open: false });
-
   return (
     <Stack
       component={Paper}
       elevation={5}
       borderRadius={3}
-      padding={4}
+      padding={2}
       spacing={2}
       maxWidth={600}
       width={"100%"}
@@ -236,21 +226,6 @@ const Register = () => {
           </a>
         </Typography>
       </Stack>
-
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={4000}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-        onClose={handleCloseSnackbar}
-      >
-        <Alert
-          onClose={handleCloseSnackbar}
-          severity={snackbar.type}
-          sx={{ width: "100%" }}
-        >
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
     </Stack>
   );
 };

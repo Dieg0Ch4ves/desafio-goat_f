@@ -3,7 +3,6 @@ import LoginIcon from "@mui/icons-material/Login"; // Ícone para botão
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import {
-  Alert,
   Button,
   Divider,
   FormControl,
@@ -12,15 +11,15 @@ import {
   InputAdornment,
   OutlinedInput,
   Paper,
-  Snackbar,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
+import type { AxiosError } from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import type { AxiosError } from "axios";
+import { useFeedback } from "../hooks/useFeedback";
 
 interface LoginFormData {
   email: string;
@@ -30,12 +29,6 @@ interface LoginFormData {
 interface LoginErrors {
   email?: string;
   password?: string;
-}
-
-interface SnackbarState {
-  open: boolean;
-  message: string;
-  type: "success" | "error";
 }
 
 interface ErrorResponse {
@@ -49,13 +42,10 @@ const Login = () => {
   });
   const [errors, setErrors] = useState<LoginErrors>({});
   const [showPassword, setShowPassword] = useState(false);
-  const [snackbar, setSnackbar] = useState<SnackbarState>({
-    open: false,
-    message: "",
-    type: "success",
-  });
 
   const { login } = useAuth();
+
+  const { showToast } = useFeedback();
 
   const navigate = useNavigate();
 
@@ -89,25 +79,21 @@ const Login = () => {
     if (validate()) {
       try {
         await login(formData);
-        setSnackbar({
-          open: true,
+        showToast({
+          title: "Sucesso!",
           message: "Login realizado com sucesso!",
           type: "success",
         });
         navigate("/");
       } catch (error) {
         const axiosError = error as AxiosError<ErrorResponse>;
-        setSnackbar({
-          open: true,
+        showToast({
+          title: "Erro!",
           message: axiosError.message || "Erro ao realizar login.",
           type: "error",
         });
       }
     }
-  };
-
-  const handleCloseSnackbar = () => {
-    setSnackbar({ open: false, message: "", type: "success" });
   };
 
   return (
@@ -218,22 +204,6 @@ const Login = () => {
           </a>
         </Typography>
       </Stack>
-
-      {/* Snackbar de Feedback */}
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={4000}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-        onClose={handleCloseSnackbar}
-      >
-        <Alert
-          onClose={handleCloseSnackbar}
-          severity={snackbar.type}
-          sx={{ width: "100%" }}
-        >
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
     </Stack>
   );
 };
