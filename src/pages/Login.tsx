@@ -1,4 +1,4 @@
-import { ArrowBack, Person } from "@mui/icons-material";
+import { Assessment } from "@mui/icons-material";
 import LoginIcon from "@mui/icons-material/Login"; // Ícone para botão
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -103,25 +103,17 @@ const Login = () => {
       padding={5}
       spacing={3}
       margin="auto"
-      maxWidth={400}
-      mt={8}
+      maxWidth={600}
+      mt={6}
       borderRadius={3}
       alignItems="center"
     >
-      <IconButton
-        onClick={() => navigate(-1)}
-        size="large"
-        sx={{ alignSelf: "start" }}
-      >
-        <ArrowBack sx={{ fontSize: "2rem" }} />
-      </IconButton>
-
       <Stack>
-        <Person sx={{ width: "80px", height: "80px" }} />
+        <Assessment sx={{ width: "80px", height: "80px" }} />
       </Stack>
 
-      <Typography variant="h5" fontWeight="bold">
-        Bem-vindo ao Controle de contas a pagar!
+      <Typography variant="h1" fontWeight="bold">
+        Bem-vindo ao GoatPay!
       </Typography>
       <Typography variant="body2" color="textSecondary">
         Faça login para continuar

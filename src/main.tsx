@@ -2,9 +2,10 @@ import { ThemeProvider } from "@mui/material";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import App from "./App.tsx";
+import Layout from "./components/Layout/index.tsx";
 import theme from "./hooks/useTheme.ts";
 import "./index.css";
+import Home from "./pages/Home.tsx";
 import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import { AuthProvider } from "./provider/AuthProvider.tsx";
@@ -17,10 +18,25 @@ createRoot(document.getElementById("root")!).render(
         <AuthProvider>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<App />} />
+              <Route path="/" element={<Home />} />
 
-              <Route path="/register" element={<Register />} />
-              <Route path="/login" element={<Login />} />
+              <Route
+                path="/register"
+                element={
+                  <Layout>
+                    <Register />
+                  </Layout>
+                }
+              />
+
+              <Route
+                path="/login"
+                element={
+                  <Layout>
+                    <Login />
+                  </Layout>
+                }
+              />
             </Routes>
           </BrowserRouter>
         </AuthProvider>

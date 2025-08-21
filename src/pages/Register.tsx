@@ -1,4 +1,4 @@
-import { ArrowBack, Person, PersonAdd } from "@mui/icons-material";
+import { Assessment, PersonAdd } from "@mui/icons-material";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import {
@@ -110,52 +110,43 @@ const Register = () => {
       component={Paper}
       elevation={5}
       borderRadius={3}
-      padding={2}
+      padding={5}
       spacing={2}
       maxWidth={600}
       width={"100%"}
-      alignSelf={"center"}
       alignItems="center"
     >
-      <IconButton
-        onClick={() => navigate(-1)}
-        size="large"
-        sx={{ alignSelf: "start" }}
-      >
-        <ArrowBack sx={{ fontSize: "2rem" }} />
-      </IconButton>
+      <Assessment sx={{ width: "80px", height: "80px" }} />
 
-      <Stack>
-        <Person sx={{ width: "80px", height: "80px" }} />
-      </Stack>
-
-      <Typography variant="h5" fontWeight="bold">
+      <Typography variant="h1" fontWeight="bold">
         Crie sua conta
       </Typography>
       <Typography variant="body2" color="textSecondary">
-        Registre-se para acessar controle de contas a pagar
+        Registre-se para acessar GoatPay
       </Typography>
 
       <form onSubmit={handleSubmit} style={{ width: "100%" }}>
         <Stack spacing={2}>
-          <TextField
-            label="Nome"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            error={!!errors.name}
-            helperText={errors.name}
-            fullWidth
-          />
-          <TextField
-            label="E-mail"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            error={!!errors.email}
-            helperText={errors.email}
-            fullWidth
-          />
+          <Stack direction={"row"} spacing={2}>
+            <TextField
+              label="Nome"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              error={!!errors.name}
+              helperText={errors.name}
+              fullWidth
+            />
+            <TextField
+              label="E-mail"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              error={!!errors.email}
+              helperText={errors.email}
+              fullWidth
+            />
+          </Stack>
           <FormControl fullWidth error={!!errors.password}>
             <OutlinedInput
               type={showPassword ? "text" : "password"}
@@ -203,7 +194,7 @@ const Register = () => {
             color="primary"
             fullWidth
             startIcon={<PersonAdd />}
-            sx={{ mt: 2, py: 1.5, fontSize: "1rem" }}
+            sx={{ fontSize: "1rem" }}
           >
             Cadastrar
           </Button>
