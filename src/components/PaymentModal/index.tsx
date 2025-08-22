@@ -1,4 +1,3 @@
-// src/components/PaymentModal.tsx
 import {
   Button,
   Dialog,
@@ -88,7 +87,6 @@ export default function PaymentModal({ open, close, account, onPaid }: Props) {
       };
       const payment = await handleCreatePayment(payload);
 
-      // opcional: buscar pagamentos para mostrar histórico, aqui apenas atualizamos conta localmente
       const newPaid = +(account.paidAmount + payment.amount);
       const cappedPaid = Math.min(newPaid, account.originalAmount);
 

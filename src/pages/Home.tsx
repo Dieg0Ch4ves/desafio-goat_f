@@ -16,18 +16,18 @@ import { useNavigate } from "react-router-dom";
 const features = [
   {
     icon: <PaidIcon color="primary" sx={{ fontSize: 40 }} />,
-    title: "Controle Total",
-    desc: "Gerencie todas suas contas a pagar em um só lugar, com notificações e relatórios automáticos.",
+    title: "Registro de Pagamentos",
+    desc: "Registre pagamentos rapidamente, visualize histórico por conta e reverta lançamentos quando necessário.",
   },
   {
     icon: <TrendingUpIcon color="success" sx={{ fontSize: 40 }} />,
-    title: "Visão Financeira",
-    desc: "Acompanhe gráficos, estatísticas e tendências para tomar decisões melhores.",
+    title: "Controle e Conciliação",
+    desc: "Acompanhe valores originais, valores pagos e status (Aberto, Parcial, Pago, Atrasado) em tempo real.",
   },
   {
     icon: <SecurityIcon color="secondary" sx={{ fontSize: 40 }} />,
-    title: "Segurança",
-    desc: "Seus dados protegidos com autenticação e criptografia de ponta.",
+    title: "Auditoria e Segurança",
+    desc: "Rastreabilidade completa — quem processou, quem removeu e quando — com autenticação e permissões.",
   },
 ];
 
@@ -90,7 +90,7 @@ const Home = () => {
               sx={{ fontWeight: 500 }}
               gutterBottom
             >
-              Sistema de Controle de Contas a Pagar
+              Gestão de Contas a Pagar e Pagamentos
             </Typography>
             <Divider sx={{ width: "80%" }} />
             <Typography
@@ -103,10 +103,10 @@ const Home = () => {
                 lineHeight: 1.6,
               }}
             >
-              Organize, acompanhe e gerencie suas contas a pagar de forma
-              simples, visual e eficiente. O <b>GoatPay</b> oferece uma solução
-              moderna para o controle financeiro do seu negócio ou da sua vida
-              pessoal, com tecnologia, segurança e praticidade.
+              O <b>GoatPay</b> centraliza o controle de contas a pagar: cadastre
+              fornecedores, registre contas, processe pagamentos e acompanhe o
+              histórico completo. Ideal para equipes financeiras e empresas que
+              precisam de controle, transparência e rapidez na conciliação.
             </Typography>
             <Stack
               direction="row"
@@ -133,7 +133,7 @@ const Home = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Saiba Mais
+                Repositório
               </Button>
             </Stack>
             <Divider sx={{ width: "80%" }} />
