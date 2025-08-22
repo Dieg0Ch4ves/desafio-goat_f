@@ -3,8 +3,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout/index.tsx";
+import ProtectedRoute from "./components/ProtectedRouter/index.tsx";
 import theme from "./hooks/useTheme.ts";
 import "./index.css";
+import AccountPayable from "./pages/AccountPayable.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
 import Home from "./pages/Home.tsx";
 import Login from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
@@ -35,6 +38,28 @@ createRoot(document.getElementById("root")!).render(
                   <Layout>
                     <Login />
                   </Layout>
+                }
+              />
+
+              <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <Dashboard />
+                    </Layout>
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/accounts-payable/:supplierId"
+                element={
+                  <ProtectedRoute>
+                    <Layout>
+                      <AccountPayable />
+                    </Layout>
+                  </ProtectedRoute>
                 }
               />
             </Routes>

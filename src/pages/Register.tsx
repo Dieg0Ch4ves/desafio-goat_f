@@ -54,7 +54,7 @@ const Register = () => {
 
   const { register } = useAuth();
 
-  const { showToast } = useFeedback();
+  const { showLoading, showToast } = useFeedback();
 
   const navigate = useNavigate();
 
@@ -87,6 +87,7 @@ const Register = () => {
     e.preventDefault();
     if (validate()) {
       try {
+        showLoading(true);
         await register(formData);
         showToast({
           title: "Sucesso!",
@@ -101,6 +102,8 @@ const Register = () => {
           message: axiosError.message || "Erro ao cadastrar.",
           type: "error",
         });
+      } finally {
+        showLoading(false);
       }
     }
   };

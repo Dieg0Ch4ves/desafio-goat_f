@@ -84,7 +84,7 @@ const Login = () => {
           message: "Login realizado com sucesso!",
           type: "success",
         });
-        navigate("/");
+        navigate("/dashboard");
       } catch (error) {
         const axiosError = error as AxiosError<ErrorResponse>;
         showToast({
@@ -165,7 +165,7 @@ const Login = () => {
             color="primary"
             fullWidth
             startIcon={<LoginIcon />}
-            sx={{ mt: 2, py: 1.5, fontSize: "1rem" }}
+            sx={{ fontSize: "1rem" }}
           >
             Entrar
           </Button>

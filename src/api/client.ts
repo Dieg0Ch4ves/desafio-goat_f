@@ -1,7 +1,6 @@
 import axios from "axios";
 import { baseUrl } from "../baseUrl";
-
-const getToken = () => localStorage.getItem("token");
+import { getTokenCookie } from "../utils/getTokenCookie";
 
 const api = axios.create({
   baseURL: baseUrl,
@@ -12,7 +11,7 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const token = getToken();
+    const token = getTokenCookie();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
